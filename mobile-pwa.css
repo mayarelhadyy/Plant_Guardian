@@ -1,0 +1,361 @@
+/* Plant Guardian mobile + installed web-app layer.
+   This file intentionally overrides layout only; MQTT, topics and device logic remain untouched. */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+html {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg, canvas { max-width: 100%; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+input, select, button { max-width: 100%; }
+
+.app-shell {
+  padding-top: calc(25px + var(--safe-top));
+  padding-right: var(--safe-right);
+  padding-bottom: calc(34px + var(--safe-bottom));
+  padding-left: var(--safe-left);
+}
+
+.brand-icon {
+  overflow: hidden;
+  padding: 5px;
+}
+.brand-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pwa-standalone body { user-select: none; }
+.pwa-standalone input,
+.pwa-standalone select,
+.pwa-standalone textarea,
+.pwa-standalone code { user-select: text; }
+
+.pwa-install-banner {
+  position: fixed;
+  z-index: 1000;
+  right: max(14px, var(--safe-right));
+  bottom: max(14px, var(--safe-bottom));
+  left: max(14px, var(--safe-left));
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(620px, calc(100% - 28px - var(--safe-left) - var(--safe-right)));
+  margin-left: auto;
+  padding: 13px;
+  border: 1px solid rgba(95, 218, 145, .28);
+  border-radius: 18px;
+  background: rgba(13, 36, 25, .97);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .52);
+  backdrop-filter: blur(20px);
+  animation: pwa-banner-in .24s ease-out;
+}
+.pwa-install-banner img { width: 52px; height: 52px; object-fit: contain; }
+.pwa-install-copy { min-width: 0; }
+.pwa-install-copy strong,
+.pwa-install-copy span { display: block; }
+.pwa-install-copy strong { font-size: .82rem; }
+.pwa-install-copy span { margin-top: 4px; color: var(--muted); font-size: .68rem; line-height: 1.45; }
+.pwa-install-actions { display: flex; align-items: center; gap: 7px; }
+.pwa-install-actions button { min-height: 40px; border-radius: 11px; font-weight: 800; }
+.pwa-install-primary { padding: 8px 12px; border: 0; background: var(--green); color: #07150d; }
+.pwa-install-close { width: 40px; border: 1px solid var(--line); background: rgba(255, 255, 255, .035); color: var(--muted); }
+@keyframes pwa-banner-in { from { transform: translateY(12px); opacity: 0; } }
+
+@media (max-width: 920px) {
+  .topbar { width: 100%; }
+  .header-tools { width: 100%; }
+}
+
+@media (max-width: 680px) {
+  body { background-attachment: fixed; }
+
+  .app-shell,
+  .app-shell.ai-shell {
+    width: 100%;
+    margin: 0;
+    padding-top: calc(12px + var(--safe-top));
+    padding-right: max(10px, var(--safe-right));
+    padding-bottom: calc(24px + var(--safe-bottom));
+    padding-left: max(10px, var(--safe-left));
+  }
+
+  .topbar,
+  .ai-topbar {
+    display: grid;
+    width: 100%;
+    gap: 13px;
+    margin-bottom: 16px;
+  }
+
+  .brand { min-width: 0; }
+  .brand-icon { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 15px; }
+  .brand > div:last-child { min-width: 0; }
+  .brand h1 { overflow: hidden; font-size: clamp(1.14rem, 5vw, 1.35rem); text-overflow: ellipsis; white-space: nowrap; }
+
+  .header-tools {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .info-chip {
+    min-width: 0;
+    min-height: 54px;
+    flex: 1 1 calc(50% - 4px);
+    padding: 9px 10px;
+  }
+  .info-chip > div { min-width: 0; }
+  .info-chip strong,
+  .info-chip small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .status-stack {
+    display: grid;
+    flex: 1 1 calc(100% - 52px);
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .status-group { display: grid; gap: 4px; justify-items: stretch; }
+  .status-group .status-label { text-align: center; }
+  .status-pill { width: 100%; min-width: 0; min-height: 31px; padding-inline: 7px; }
+  #settingsBtn { width: 46px; height: auto; min-height: 46px; flex: 0 0 46px; }
+  .ai-lab-launch { min-height: 46px !important; flex: 1 1 calc(100% - 54px) !important; }
+
+  .dashboard-grid { gap: 14px; }
+  .panel { border-radius: 19px; }
+  .moisture-panel,
+  .control-panel,
+  .overview-panel { padding: 17px; }
+
+  .panel-header { align-items: flex-start; }
+  .panel-header h2 { font-size: 1.02rem; }
+  .condition-badge,
+  .pump-badge { flex-shrink: 0; max-width: 47%; justify-content: center; text-align: center; }
+
+  .moisture-layout { gap: 18px; }
+  .gauge { width: min(208px, 64vw); }
+  .gauge-center strong { font-size: 3rem; }
+  .sensor-summary { gap: 8px; }
+  .summary-card { min-width: 0; padding: 15px 13px; }
+  .summary-card strong { overflow-wrap: anywhere; }
+
+  .mode-selector button,
+  .primary-action,
+  .danger-action,
+  .dialog-actions button,
+  .link-button,
+  .back-dashboard,
+  .ai-primary,
+  .ai-secondary-action,
+  .apply-settings-button {
+    min-height: 48px;
+  }
+
+  input[type="range"] {
+    min-height: 40px;
+    margin: 0;
+  }
+  input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; }
+
+  .number-field { grid-template-columns: 54px minmax(0, 1fr) auto 54px; height: 58px; }
+  .number-field button { width: 54px; }
+  .number-field input,
+  .settings-dialog input,
+  .database-select,
+  .field-label select,
+  .field-label input,
+  .unit-input input { font-size: 16px; }
+
+  .command-feedback { align-items: flex-start; }
+  .command-feedback p { line-height: 1.45; }
+
+  .overview-panel { margin-top: 14px; }
+  .overview-item { min-width: 0; }
+  .overview-item span { font-size: .66rem; }
+  .overview-item strong { max-width: 55%; overflow-wrap: anywhere; text-align: right; }
+
+  .settings-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - var(--safe-top));
+    margin: auto 0 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 22px 22px 0 0;
+  }
+  .settings-dialog form {
+    max-height: calc(100dvh - var(--safe-top));
+    overflow-y: auto;
+    padding: 19px max(16px, var(--safe-right)) calc(18px + var(--safe-bottom)) max(16px, var(--safe-left));
+    overscroll-behavior: contain;
+  }
+  .topic-list code { overflow-wrap: anywhere; white-space: normal; }
+  .dialog-actions { grid-template-columns: 1fr; }
+
+  .toast-container {
+    right: max(10px, var(--safe-right));
+    bottom: calc(10px + var(--safe-bottom));
+    width: auto;
+    left: max(10px, var(--safe-left));
+  }
+
+  /* AI Lab mobile layout */
+  .ai-header-tools {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .ai-engine-chip { width: 100%; min-width: 0; }
+  .back-dashboard { min-width: 48px; justify-content: center; padding-inline: 13px; }
+
+  .model-suite-strip { gap: 8px; margin-bottom: 14px; }
+  .model-pill { min-width: 0; padding: 12px; }
+  .model-pill > div { min-width: 0; }
+  .model-pill strong,
+  .model-pill small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .ai-subnav {
+    position: sticky;
+    z-index: 25;
+    top: calc(8px + var(--safe-top));
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 auto 18px;
+    padding: 5px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: rgba(7, 19, 14, .94);
+    backdrop-filter: blur(18px);
+  }
+  .ai-subnav a { min-width: 0; padding: 10px 6px; text-align: center; }
+
+  .ai-main { min-width: 0; }
+  .ai-section { scroll-margin-top: calc(76px + var(--safe-top)); }
+  .section-heading h2 { font-size: clamp(1.35rem, 7vw, 1.8rem); }
+  .section-heading > div { min-width: 0; }
+
+  .advisor-grid,
+  .optimizer-grid,
+  .analytics-cards,
+  .recommendation-metrics,
+  .prediction-metrics,
+  .field-grid,
+  .explanation-grid { min-width: 0; }
+
+  .advisor-form-panel,
+  .recommendation-panel,
+  .prediction-panel,
+  .optimizer-insights-panel { width: 100%; min-width: 0; }
+
+  .field-label,
+  .field-wide,
+  .database-select,
+  .unit-input { width: 100%; min-width: 0; }
+  .database-select { min-height: 52px; padding: 11px 42px 11px 13px; }
+
+  .recommendation-metric,
+  .prediction-metrics > div,
+  .analytics-card { min-width: 0; }
+  .recommendation-metric strong,
+  .prediction-metrics strong,
+  .analytics-card strong { overflow-wrap: anywhere; white-space: normal; }
+
+  .chart-shell { width: 100%; min-width: 0; min-height: 305px; padding-inline: 8px; overflow: hidden; }
+  #predictionChart { display: block; width: 100% !important; min-width: 0; height: 260px !important; min-height: 260px; }
+  .chart-legend { gap: 8px 12px; }
+
+  .ai-footer { padding-bottom: var(--safe-bottom); }
+
+  .pwa-install-banner {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 11px;
+  }
+  .pwa-install-banner img { width: 46px; height: 46px; }
+  .pwa-install-copy span { font-size: .64rem; }
+}
+
+@media (max-width: 480px) {
+  .sensor-summary { grid-template-columns: 1fr; }
+  .summary-card.wide { grid-column: auto; }
+  .info-chip { flex-basis: 100%; }
+  .date-chip,
+  .weather-chip { width: 100%; }
+  .status-label { display: block; }
+  .condition-badge { max-width: 52%; }
+  .overview-item { gap: 12px; }
+
+  .ai-engine-chip small { white-space: normal; }
+  .knowledge-badge { grid-template-columns: auto 1fr auto 1fr; }
+  .recommendation-metrics,
+  .prediction-metrics { grid-template-columns: 1fr; }
+  .recommendation-metric.wide { grid-column: auto; }
+
+  .pwa-install-banner {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    width: auto;
+  }
+  .pwa-install-banner img { width: 42px; height: 42px; }
+  .pwa-install-actions { align-self: stretch; }
+  .pwa-install-primary { display: none; }
+}
+
+@media (max-width: 360px) {
+  .app-shell,
+  .app-shell.ai-shell { padding-right: max(7px, var(--safe-right)); padding-left: max(7px, var(--safe-left)); }
+  .brand-icon { width: 44px; height: 44px; flex-basis: 44px; }
+  .brand h1 { font-size: 1.06rem; }
+  .panel-header { gap: 9px; }
+  .condition-badge,
+  .pump-badge { padding-inline: 8px; font-size: .63rem; }
+  .moisture-panel,
+  .control-panel,
+  .overview-panel,
+  .advisor-form-panel,
+  .recommendation-panel,
+  .prediction-panel,
+  .optimizer-insights-panel { padding: 14px; }
+  .number-field { grid-template-columns: 48px minmax(0, 1fr) auto 48px; }
+  .number-field button { width: 48px; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .icon-button:hover,
+  .primary-action:hover,
+  .danger-action:hover,
+  .ai-lab-launch:hover,
+  .back-dashboard:hover { transform: none; }
+}

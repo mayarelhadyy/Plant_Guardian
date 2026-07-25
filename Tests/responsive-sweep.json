@@ -1,0 +1,62 @@
+{
+  "index_320": {
+    "viewport": 320,
+    "scroll": 320,
+    "ok": true
+  },
+  "ai_320": {
+    "viewport": 320,
+    "scroll": 320,
+    "ok": true
+  },
+  "index_375": {
+    "viewport": 375,
+    "scroll": 375,
+    "ok": true
+  },
+  "ai_375": {
+    "viewport": 375,
+    "scroll": 375,
+    "ok": true
+  },
+  "index_390": {
+    "viewport": 390,
+    "scroll": 390,
+    "ok": true
+  },
+  "ai_390": {
+    "viewport": 390,
+    "scroll": 390,
+    "ok": true
+  },
+  "index_414": {
+    "viewport": 414,
+    "scroll": 414,
+    "ok": true
+  },
+  "ai_414": {
+    "viewport": 414,
+    "scroll": 414,
+    "ok": true
+  },
+  "index_430": {
+    "viewport": 430,
+    "scroll": 430,
+    "ok": true
+  },
+  "ai_430": {
+    "viewport": 430,
+    "scroll": 430,
+    "ok": true
+  },
+  "index_768": {
+    "viewport": 768,
+    "scroll": 768,
+    "ok": true
+  },
+  "ai_768": {
+    "viewport": 768,
+    "scroll": 768,
+    "ok": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "mobile_index_overflow": {
+    "w": 390,
+    "sw": 390,
+    "ok": true
+  },
+  "touch_sizes": {
+    "autoModeBtn": {
+      "w": 156,
+      "h": 48
+    },
+    "manualModeBtn": {
+      "w": 156,
+      "h": 48
+    },
+    "waterNowBtn": {
+      "w": 0,
+      "h": 0
+    },
+    "stopPumpBtn": {
+      "w": 0,
+      "h": 0
+    },
+    "settingsBtn": {
+      "w": 46,
+      "h": 46
+    }
+  },
+  "manual_action_sizes": {
+    "waterNowBtn": {
+      "w": 334,
+      "h": 48
+    },
+    "stopPumpBtn": {
+      "w": 334,
+      "h": 48
+    }
+  },
+  "published": [
+    {
+      "topic": "plant_guardian/plant-01/cmd/mode",
+      "payload": {
+        "mode": "manual",
+        "source": "dashboard",
+        "requestId": "1784940986244_5fa6caa3150a1",
+        "ts": "2026-07-25T00:56:26.244Z"
+      }
+    },
+    {
+      "topic": "plant_guardian/plant-01/cmd/config",
+      "payload": {
+        "threshold": 41,
+        "source": "dashboard",
+        "requestId": "1784940986257_c9b77e6627ad98",
+        "ts": "2026-07-25T00:56:26.257Z"
+      }
+    },
+    {
+      "topic": "plant_guardian/plant-01/cmd/pump",
+      "payload": {
+        "action": "water",
+        "durationSec": 7,
+        "source": "dashboard",
+        "requestId": "1784940986257_52333226bd6f18",
+        "ts": "2026-07-25T00:56:26.257Z"
+      }
+    },
+    {
+      "topic": "plant_guardian/plant-01/cmd/pump",
+      "payload": {
+        "action": "stop",
+        "durationSec": 0,
+        "source": "dashboard",
+        "requestId": "1784940986759_7790ffd6e54f2",
+        "ts": "2026-07-25T00:56:26.759Z"
+      }
+    }
+  ],
+  "feedback": "ESP32 confirmed that the pump is OFF.",
+  "status": {
+    "broker": "Connected",
+    "device": "Online",
+    "moisture": "43",
+    "threshold": "41%",
+    "mode": "Manual"
+  },
+  "ai_mobile_overflow": {
+    "w": 390,
+    "sw": 390,
+    "ok": true
+  },
+  "ai_counts": {
+    "plants": 153,
+    "soils": 35,
+    "pred": "43%",
+    "canvas": {
+      "w": 924,
+      "h": 780,
+      "cssW": 308
+    }
+  },
+  "ai_rec": {
+    "threshold": "55%",
+    "duration": "7s",
+    "retries": "1",
+    "summary": "Tomato in sandy soil is best managed around a 55% trigger with a 7-second pump run. Every 10 hours is the estimated review interval under the selected indoor conditions."
+  },
+  "desktop_overflow": {
+    "w": 1440,
+    "sw": 1425,
+    "ok": true
+  },
+  "runtime_exceptions": []
+}

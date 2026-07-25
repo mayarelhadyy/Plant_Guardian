@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#07130e" name="theme-color"/>
+<meta content="Plant Guardian multi-model AI Lab for irrigation intelligence, moisture forecasting, and water optimization" name="description"/>
+<title>Plant Guardian — AI Lab</title>
+<link href="styles.css" rel="stylesheet"/>
+<link href="ai-lab.css" rel="stylesheet"/>
+<meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="Plant Guardian" name="apple-mobile-web-app-title"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="telephone=no" name="format-detection"/><link href="manifest.webmanifest" rel="manifest"/><link href="icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/><link href="icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/><link href="mobile-pwa.css" rel="stylesheet"/></head>
+<body>
+<noscript><div class="noscript">JavaScript is required to run AI Lab.</div></noscript>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="app-shell ai-shell">
+<header class="topbar ai-topbar">
+<div class="brand">
+<div aria-hidden="true" class="brand-icon ai-brand-icon"><img alt="" decoding="async" height="48" src="assets/plant-guardian-mark-128.png" width="48"/></div>
+<div>
+<p class="eyebrow">AI MODEL SUITE</p>
+<h1>Plant Guardian · AI Lab</h1>
+</div>
+</div>
+<div class="header-tools ai-header-tools">
+<div class="info-chip ai-engine-chip" title="Three specialized intelligence models">
+<span class="chip-icon">✦</span>
+<div><strong>3 AI Models Active</strong><small>Advisor · Forecast · Optimizer</small></div>
+</div>
+<a class="back-dashboard" href="index.html"><span>←</span><strong>Dashboard</strong></a>
+</div>
+</header>
+<div aria-label="Active AI models" class="model-suite-strip">
+<div class="model-pill"><span>🌿</span><div><strong>Plant Intelligence</strong><small>Profile &amp; care analysis</small></div><i>Active</i></div>
+<div class="model-pill"><span>📈</span><div><strong>Moisture Forecast</strong><small>Trend &amp; irrigation prediction</small></div><i>Active</i></div>
+<div class="model-pill"><span>💧</span><div><strong>Water Optimization</strong><small>Usage &amp; efficiency analytics</small></div><i>Active</i></div>
+</div>
+<nav aria-label="AI Lab sections" class="ai-subnav">
+<a href="#advisor">Advisor</a>
+<a href="#prediction">Prediction</a>
+<a href="#optimizer">Optimizer</a>
+</nav>
+<main class="ai-main">
+<section class="ai-section" id="advisor">
+<div class="section-heading">
+<div>
+<p class="eyebrow">SMART IRRIGATION ADVISOR</p>
+<h2>Plant Intelligence Model</h2>
+<p>Combines plant requirements, soil behavior, container size, age, moisture, and environment to generate a tailored irrigation strategy.</p>
+</div>
+<div class="knowledge-badge"><strong id="plantCount">100+</strong><span>plants</span><strong id="soilCount">25+</strong><span>soils</span></div>
+</div>
+<div class="advisor-grid">
+<article class="panel advisor-form-panel">
+<form id="advisorForm" novalidate="">
+<div class="form-section-label"><span>01</span><div><strong>Plant profile</strong><small>Select the real growing conditions</small></div></div>
+<div class="field-grid">
+<label class="field-label field-wide">
+<span>Plant Type</span>
+<select aria-label="Select plant type" class="database-select" id="plantSelect">
+<option value="african-violet">African Violet</option>
+<option value="alocasia">Alocasia</option>
+<option value="aloe-vera">Aloe Vera</option>
+<option value="anthurium">Anthurium</option>
+<option value="apple">Apple</option>
+<option value="apricot">Apricot</option>
+<option value="areca-palm">Areca Palm</option>
+<option value="arugula">Arugula</option>
+<option value="avocado">Avocado</option>
+<option value="azalea">Azalea</option>
+<option value="bamboo">Bamboo</option>
+<option value="banana">Banana</option>
+<option value="barley">Barley</option>
+<option value="basil">Basil</option>
+<option value="beans">Beans</option>
+<option value="beetroot">Beetroot</option>
+<option value="begonia">Begonia</option>
+<option value="bell-pepper">Bell Pepper</option>
+<option value="bird-s-nest-fern">Bird's Nest Fern</option>
+<option value="blackberry">Blackberry</option>
+<option value="blueberry">Blueberry</option>
+<option value="bok-choy">Bok Choy</option>
+<option value="boston-fern">Boston Fern</option>
+<option value="bougainvillea">Bougainvillea</option>
+<option value="broccoli">Broccoli</option>
+<option value="cabbage">Cabbage</option>
+<option value="cactus">Cactus</option>
+<option value="calathea">Calathea</option>
+<option value="carrot">Carrot</option>
+<option value="cauliflower">Cauliflower</option>
+<option value="celery">Celery</option>
+<option value="cherry-tomato">Cherry Tomato</option>
+<option value="cherry-tree">Cherry Tree</option>
+<option value="chickpea">Chickpea</option>
+<option value="chili">Chili</option>
+<option value="chinese-evergreen">Chinese Evergreen</option>
+<option value="chives">Chives</option>
+<option value="christmas-cactus">Christmas Cactus</option>
+<option value="chrysanthemum">Chrysanthemum</option>
+<option value="coriander">Coriander</option>
+<option value="corn">Corn</option>
+<option value="croton">Croton</option>
+<option value="cucumber">Cucumber</option>
+<option value="cyclamen">Cyclamen</option>
+<option value="daffodil">Daffodil</option>
+<option value="dahlia">Dahlia</option>
+<option value="dendrobium-orchid">Dendrobium Orchid</option>
+<option value="dieffenbachia">Dieffenbachia</option>
+<option value="dill">Dill</option>
+<option value="dracaena">Dracaena</option>
+<option value="echeveria">Echeveria</option>
+<option value="eggplant">Eggplant</option>
+<option value="ficus">Ficus</option>
+<option value="fig">Fig</option>
+<option value="gardenia">Gardenia</option>
+<option value="garlic">Garlic</option>
+<option value="geranium">Geranium</option>
+<option value="ginger">Ginger</option>
+<option value="golden-barrel-cactus">Golden Barrel Cactus</option>
+<option value="grapefruit">Grapefruit</option>
+<option value="grapes">Grapes</option>
+<option value="green-beans">Green Beans</option>
+<option value="guava">Guava</option>
+<option value="haworthia">Haworthia</option>
+<option value="hibiscus">Hibiscus</option>
+<option value="hydrangea">Hydrangea</option>
+<option value="jade-plant">Jade Plant</option>
+<option value="jalapeno">Jalapeño</option>
+<option value="jasmine">Jasmine</option>
+<option value="kalanchoe">Kalanchoe</option>
+<option value="kale">Kale</option>
+<option value="kentia-palm">Kentia Palm</option>
+<option value="lavender">Lavender</option>
+<option value="lemon">Lemon</option>
+<option value="lemongrass">Lemongrass</option>
+<option value="lentil">Lentil</option>
+<option value="lettuce">Lettuce</option>
+<option value="lily">Lily</option>
+<option value="lime">Lime</option>
+<option value="lotus">Lotus</option>
+<option value="lucky-bamboo">Lucky Bamboo</option>
+<option value="maidenhair-fern">Maidenhair Fern</option>
+<option value="mandarin">Mandarin</option>
+<option value="mango">Mango</option>
+<option value="marigold">Marigold</option>
+<option value="marjoram">Marjoram</option>
+<option value="melon">Melon</option>
+<option value="millet">Millet</option>
+<option value="mint">Mint</option>
+<option value="money-tree">Money Tree</option>
+<option value="monstera">Monstera</option>
+<option value="mustard-greens">Mustard Greens</option>
+<option value="oats">Oats</option>
+<option value="okra">Okra</option>
+<option value="olive">Olive</option>
+<option value="onion">Onion</option>
+<option value="orange">Orange</option>
+<option value="orchid">Orchid</option>
+<option value="oregano">Oregano</option>
+<option value="papaya">Papaya</option>
+<option value="papyrus">Papyrus</option>
+<option value="parlor-palm">Parlor Palm</option>
+<option value="parsley">Parsley</option>
+<option value="parsnip">Parsnip</option>
+<option value="passion-fruit">Passion Fruit</option>
+<option value="peace-lily">Peace Lily</option>
+<option value="peach">Peach</option>
+<option value="peanut">Peanut</option>
+<option value="pear">Pear</option>
+<option value="peas">Peas</option>
+<option value="pepper">Pepper</option>
+<option value="petunia">Petunia</option>
+<option value="phalaenopsis-orchid">Phalaenopsis Orchid</option>
+<option value="philodendron">Philodendron</option>
+<option value="pineapple">Pineapple</option>
+<option value="plum">Plum</option>
+<option value="pomegranate">Pomegranate</option>
+<option value="potato">Potato</option>
+<option value="pothos">Pothos</option>
+<option value="prayer-plant">Prayer Plant</option>
+<option value="pumpkin">Pumpkin</option>
+<option value="radish">Radish</option>
+<option value="raspberry">Raspberry</option>
+<option value="rice">Rice</option>
+<option value="romaine-lettuce">Romaine Lettuce</option>
+<option value="rose">Rose</option>
+<option value="rosemary">Rosemary</option>
+<option value="rubber-plant">Rubber Plant</option>
+<option value="rye">Rye</option>
+<option value="sage">Sage</option>
+<option value="snake-plant">Snake Plant</option>
+<option value="sorghum">Sorghum</option>
+<option value="soybean">Soybean</option>
+<option value="spider-plant">Spider Plant</option>
+<option value="spinach">Spinach</option>
+<option value="squash">Squash</option>
+<option value="strawberry">Strawberry</option>
+<option value="succulents">Succulents</option>
+<option value="sunflower">Sunflower</option>
+<option value="sweet-potato">Sweet Potato</option>
+<option value="swiss-chard">Swiss Chard</option>
+<option value="tarragon">Tarragon</option>
+<option value="thyme">Thyme</option>
+<option selected="" value="tomato">Tomato</option>
+<option value="tulip">Tulip</option>
+<option value="turmeric">Turmeric</option>
+<option value="turnip">Turnip</option>
+<option value="water-lily">Water Lily</option>
+<option value="watermelon">Watermelon</option>
+<option value="wheat">Wheat</option>
+<option value="yucca">Yucca</option>
+<option value="zucchini">Zucchini</option>
+<option value="zz-plant">ZZ Plant</option>
+</select>
+</label>
+<label class="field-label field-wide">
+<span>Soil Type</span>
+<select aria-label="Select soil type" class="database-select" id="soilSelect">
+<option value="acidic-peat-mix">Acidic Peat Mix</option>
+<option value="aquatic-plant-soil">Aquatic Plant Soil</option>
+<option value="aroid-mix">Aroid Mix</option>
+<option value="berry-mix">Berry Mix</option>
+<option value="cactus-mix">Cactus Mix</option>
+<option value="chalk">Chalk</option>
+<option value="citrus-mix">Citrus Mix</option>
+<option value="clay">Clay</option>
+<option value="clay-loam">Clay Loam</option>
+<option value="coco-husk-mix">Coco Husk Mix</option>
+<option value="coco-peat">Coco Peat</option>
+<option value="compost-mix">Compost Mix</option>
+<option value="field-soil">Field Soil</option>
+<option value="flowering-plant-mix">Flowering Plant Mix</option>
+<option value="garden-soil">Garden Soil</option>
+<option value="gravel-mix">Gravel Mix</option>
+<option value="herb-mix">Herb Mix</option>
+<option value="indoor-potting-mix">Indoor Potting Mix</option>
+<option selected="" value="loamy">Loamy</option>
+<option value="orchid-bark-mix">Orchid Bark Mix</option>
+<option value="organic-mix">Organic Mix</option>
+<option value="organic-potting-mix">Organic Potting Mix</option>
+<option value="peat">Peat</option>
+<option value="perlite-mix">Perlite Mix</option>
+<option value="potting-mix">Potting Mix</option>
+<option value="pumice-mix">Pumice Mix</option>
+<option value="raised-bed-mix">Raised Bed Mix</option>
+<option value="sandy">Sandy</option>
+<option value="sandy-loam">Sandy Loam</option>
+<option value="sandy-potting-mix">Sandy Potting Mix</option>
+<option value="silty">Silty</option>
+<option value="silty-loam">Silty Loam</option>
+<option value="succulent-mix">Succulent Mix</option>
+<option value="tropical-plant-mix">Tropical Plant Mix</option>
+<option value="vermiculite-mix">Vermiculite Mix</option>
+</select>
+</label>
+<label class="field-label">
+<span>Environment</span>
+<select id="environmentInput">
+<option value="indoor">Indoor</option>
+<option value="outdoor">Outdoor</option>
+</select>
+</label>
+<label class="field-label">
+<span>Pot Size</span>
+<select id="potSizeInput">
+<option value="small">Small · under 15 cm</option>
+<option selected="" value="medium">Medium · 15–25 cm</option>
+<option value="large">Large · 25–40 cm</option>
+<option value="extraLarge">Extra Large · over 40 cm</option>
+</select>
+</label>
+<label class="field-label">
+<span>Plant Age</span>
+<select id="plantAgeInput">
+<option value="seedling">Seedling</option>
+<option value="young">Young plant</option>
+<option selected="" value="mature">Mature</option>
+<option value="established">Established</option>
+</select>
+</label>
+<label class="field-label moisture-input-label">
+<span>Current Moisture</span>
+<div class="unit-input"><input id="currentMoistureInput" max="100" min="0" step="0.1" type="number" value="43"/><span>%</span></div>
+</label>
+</div>
+<div class="advisor-actions">
+<button class="primary-action ai-primary" id="analyzeBtn" type="submit"><span>🧠</span> Analyze Conditions</button>
+<button class="ai-secondary-action" id="resetAdvisorBtn" type="button">Reset</button>
+</div>
+</form>
+</article>
+<article class="panel recommendation-panel">
+<div class="panel-header">
+<div><p class="eyebrow">MODEL OUTPUT</p><h2>Recommended Irrigation Strategy</h2></div>
+<span class="ai-state-badge normal" id="recommendationUrgency">Normal</span>
+</div>
+<div class="recommendation-metrics">
+<div class="recommendation-metric featured"><span>Recommended Threshold</span><strong id="recThreshold">--</strong><small>soil moisture trigger</small></div>
+<div class="recommendation-metric"><span>Water Duration</span><strong id="recDuration">--</strong><small>per controlled cycle</small></div>
+<div class="recommendation-metric"><span>Retry Count</span><strong id="recRetries">--</strong><small>safety-limited retries</small></div>
+<div class="recommendation-metric"><span>Healthy Range</span><strong id="recRange">--</strong><small>preferred root-zone moisture</small></div>
+<div class="recommendation-metric wide"><span>Recommended Interval</span><strong id="recInterval">--</strong><small>estimated review frequency</small></div>
+</div>
+<div class="assistant-message">
+<div class="assistant-avatar">🧠</div>
+<div><strong>Irrigation Intelligence Model</strong><p id="recommendationSummary">Choose a plant and soil profile, then analyze the conditions.</p></div>
+</div>
+<div class="explanation-grid">
+<div class="explanation-card"><h3>Model Reasoning</h3><ul id="reasoningList"></ul></div>
+<div class="explanation-card"><h3>Plant Care Guidance</h3><ul id="careTipsList"></ul></div>
+</div>
+<button class="apply-settings-button" disabled="" id="applySettingsBtn" type="button"><span>✓</span> Apply AI Recommendation</button>
+<p class="preview-note" id="applySettingsNote">Preview only — device settings remain unchanged.</p>
+</article>
+</div>
+</section>
+<section class="ai-section" id="prediction">
+<div class="section-heading">
+<div>
+<p class="eyebrow">PREDICTIVE MOISTURE</p>
+<h2>Moisture Forecast Model</h2>
+<p>Analyzes moisture patterns, drying velocity, trend consistency, and the selected irrigation threshold to project the next watering window.</p>
+</div>
+<span class="data-source-badge baseline" id="historySourceBadge">AI Baseline Forecast</span>
+</div>
+<article class="panel prediction-panel">
+<div class="prediction-metrics">
+<div><span>Current Moisture</span><strong id="predCurrent">--</strong><small>latest model input</small></div>
+<div><span>Average Drop Rate</span><strong id="predDropRate">--</strong><small>per hour</small></div>
+<div><span>Time Until Threshold</span><strong id="predTime">--</strong><small>estimated</small></div>
+<div><span>Expected Watering</span><strong id="predWateringTime">--</strong><small>forecast time</small></div>
+<div><span>Confidence</span><strong id="predConfidence">--</strong><small>forecast reliability</small></div>
+<div><span>Trend</span><strong id="predTrend">--</strong><small>moisture direction</small></div>
+</div>
+<div class="chart-shell">
+<div class="chart-legend"><span class="actual">Moisture trend</span><span class="projected">AI projection</span><span class="threshold">Irrigation threshold</span></div>
+<canvas aria-label="Moisture trend and forecast line chart" id="predictionChart"></canvas>
+</div>
+<div class="prediction-summary"><span>✦</span><p id="predictionSummary">Forecast is waiting for advisor settings.</p></div>
+</article>
+</section>
+<section class="ai-section" id="optimizer">
+<div class="section-heading">
+<div>
+<p class="eyebrow">WATER USAGE OPTIMIZER</p>
+<h2>Water Optimization Model</h2>
+<p>Evaluates pump sessions, moisture stability, watering frequency, and estimated flow to identify efficiency improvements.</p>
+</div>
+</div>
+<div class="optimizer-grid">
+<div class="analytics-cards">
+<article class="analytics-card"><span class="analytics-icon">💧</span><div><small>Water Used Today</small><strong id="waterToday">--</strong><p>estimated volume</p></div></article>
+<article class="analytics-card"><span class="analytics-icon">📅</span><div><small>Water Used This Week</small><strong id="waterWeek">--</strong><p>estimated volume</p></div></article>
+<article class="analytics-card"><span class="analytics-icon">🌿</span><div><small>Average Moisture</small><strong id="analyticsAverageMoisture">--</strong><p>today</p></div></article>
+<article class="analytics-card"><span class="analytics-icon">⏱</span><div><small>Pump Runtime</small><strong id="pumpRuntime">--</strong><p>today</p></div></article>
+<article class="analytics-card"><span class="analytics-icon">↔</span><div><small>Average Water Duration</small><strong id="averageDuration">--</strong><p>per cycle</p></div></article>
+<article class="analytics-card"><span class="analytics-icon">⚙</span><div><small>Automatic Cycles</small><strong id="autoWaterCount">--</strong><p>today</p></div></article>
+<article class="analytics-card"><span class="analytics-icon">✋</span><div><small>Manual Cycles</small><strong id="manualWaterCount">--</strong><p>today</p></div></article>
+<article class="analytics-card accent"><span class="analytics-icon">♻</span><div><small>Estimated Water Saving</small><strong id="waterSaving">--</strong><p>vs fixed schedule</p></div></article>
+<article class="analytics-card accent"><span class="analytics-icon">⚡</span><div><small>Pump Efficiency</small><strong id="pumpEfficiency">--</strong><p>stability-adjusted</p></div></article>
+</div>
+<article class="panel optimizer-insights-panel">
+<div class="panel-header"><div><p class="eyebrow">MODEL ANALYSIS</p><h2>Optimization Intelligence</h2></div><span class="spark-icon">✦</span></div>
+<div class="optimizer-insights" id="optimizerInsights"></div>
+<div class="assumption-note"><strong>Calibration note</strong><p>Water volume currently uses an estimated pump flow of 18 mL/s. Replace it with the measured flow value after pump calibration or flow-sensor integration.</p></div>
+</article>
+</div>
+</section>
+</main>
+<footer class="ai-footer"><span>Plant Guardian AI Lab · Multi-Model Intelligence</span><span>Plant Intelligence · Moisture Forecast · Water Optimization</span></footer>
+</div>
+<div aria-live="polite" class="toast-container" id="aiToastContainer"></div>
+<script src="https://unpkg.com/mqtt@5.14.1/dist/mqtt.min.js"></script>
+<script src="config.js"></script>
+<script src="ai-lab.bundle.js"></script>
+<script src="pwa-register.js"></script></body>
+</html>

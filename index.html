@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#07130e" name="theme-color"/>
+<meta content="Plant Guardian smart irrigation MQTT dashboard" name="description"/>
+<title>Plant Guardian Dashboard</title>
+<link href="styles.css" rel="stylesheet"/>
+<meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="Plant Guardian" name="apple-mobile-web-app-title"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="telephone=no" name="format-detection"/><link href="manifest.webmanifest" rel="manifest"/><link href="icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/><link href="icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/><link href="mobile-pwa.css" rel="stylesheet"/></head>
+<body>
+<noscript><div class="noscript">JavaScript is required to run the Plant Guardian dashboard.</div></noscript>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="app-shell">
+<header class="topbar">
+<div class="brand">
+<div aria-hidden="true" class="brand-icon"><img alt="" decoding="async" height="48" src="assets/plant-guardian-mark-128.png" width="48"/></div>
+<div>
+<p class="eyebrow">SMART IRRIGATION SYSTEM</p>
+<h1>Plant Guardian</h1>
+</div>
+</div>
+<div class="header-tools">
+<div class="info-chip date-chip" title="Local date and time">
+<span class="chip-icon">📅</span>
+<div><strong id="currentDate">--</strong><small id="currentTime">--</small></div>
+</div>
+<div class="info-chip weather-chip" id="weatherChip" title="Local outdoor temperature from Open-Meteo">
+<span class="chip-icon" id="weatherIcon">🌡️</span>
+<div><strong id="weatherTemperature">--°C</strong><small id="weatherDescription">Locating…</small></div>
+</div>
+<div class="status-stack">
+<div class="status-group" title="Dashboard connection to HiveMQ Cloud">
+<span class="status-label">Broker</span>
+<span class="status-pill offline" id="brokerStatus"><i></i><span>Offline</span></span>
+</div>
+<div class="status-group" title="Latest ESP32 device status">
+<span class="status-label">Device</span>
+<span class="status-pill offline" id="deviceStatus"><i></i><span>Offline</span></span>
+</div>
+</div>
+<button aria-label="Open connection information" class="icon-button" id="settingsBtn" type="button">⚙</button>
+</div>
+</header>
+<main>
+<section class="alert-banner hidden" id="alertBanner" role="alert">
+<span id="alertIcon">⚠</span>
+<div><strong id="alertTitle">Attention required</strong><p id="alertText"></p></div>
+<button aria-label="Dismiss alert" id="dismissAlertBtn" type="button">✕</button>
+</section>
+<section class="dashboard-grid">
+<article class="panel moisture-panel">
+<div class="panel-header">
+<div><p class="eyebrow">LIVE SENSOR</p><h2>Soil Moisture</h2></div>
+<span class="condition-badge unknown" id="conditionBadge">Waiting for device</span>
+</div>
+<div class="moisture-layout">
+<div class="gauge" id="moistureGauge" style="--value:0; --gauge-color: var(--green)">
+<div class="gauge-center"><strong id="moistureValue">--</strong><span>%</span><small>moisture</small></div>
+</div>
+<div class="sensor-summary">
+<div class="summary-card"><span>Target threshold</span><strong data-sync="threshold-value" id="thresholdValue">35%</strong></div>
+<div class="summary-card"><span>Last device update</span><strong id="lastUpdateValue">--</strong></div>
+<div class="summary-card"><span>System condition</span><strong id="conditionText">Waiting for the ESP32</strong></div>
+<div class="summary-card"><span>Pump status</span><strong data-sync="pump-status">Idle</strong></div>
+</div>
+</div>
+</article>
+<article class="panel control-panel">
+<div class="panel-header">
+<div><p class="eyebrow">IRRIGATION</p><h2>Pump Control</h2></div>
+<span class="pump-badge off" id="pumpBadge">💧 <span>OFF</span></span>
+</div>
+<!-- Section: Mode -->
+<div class="control-section">
+<div aria-label="Irrigation operation mode" class="mode-selector">
+<button class="active" data-mode="auto" id="autoModeBtn" type="button"><span>⚙</span><strong>Auto</strong></button>
+<button data-mode="manual" id="manualModeBtn" type="button"><span>✋</span><strong>Manual</strong></button>
+</div>
+</div>
+<!-- Section: Threshold -->
+<div class="control-block control-section">
+<div class="control-heading">
+<label for="thresholdInput">Moisture threshold</label>
+<output for="thresholdInput" id="thresholdOutput">35%</output>
+</div>
+<input id="thresholdInput" max="80" min="10" step="1" type="range" value="35"/>
+</div>
+<!-- Section: Content (Manual) -->
+<div class="control-block control-section manual-only">
+<label class="block-label" for="durationInput">Manual watering duration</label>
+<div class="number-field">
+<button aria-label="Decrease watering duration" id="durationMinusBtn" type="button">−</button>
+<input id="durationInput" inputmode="numeric" max="20" min="1" step="1" type="number" value="5"/>
+<span>s</span>
+<button aria-label="Increase watering duration" id="durationPlusBtn" type="button">+</button>
+</div>
+</div>
+<!-- Section: Content (Auto) -->
+<div class="control-block control-section auto-only">
+<div class="auto-status-row">
+<div class="auto-status-card">
+<span class="auto-status-card-label">💧 Current moisture</span>
+<strong data-sync="moisture-value" id="autoMoistureValue">--%</strong>
+<small data-sync="condition-relative" id="autoMoistureNote">--</small>
+</div>
+<div class="auto-status-card">
+<span class="auto-status-card-label">🔄 Auto status</span>
+<strong data-sync="condition-label" id="autoStatusLabel">Waiting for device</strong>
+<small data-sync="condition-detail" id="autoStatusDetail">--</small>
+</div>
+<div class="auto-status-card">
+<span class="auto-status-card-label">🕐 Next action</span>
+<strong id="autoNextAction">--</strong>
+<small id="autoNextActionDetail">--</small>
+</div>
+</div>
+</div>
+<!-- Section: Actions (Manual) -->
+<div class="pump-actions control-section manual-only">
+<button class="primary-action" id="waterNowBtn" type="button">💧 Water Now</button>
+<button class="danger-action" id="stopPumpBtn" type="button">■ Stop Pump</button>
+</div>
+<!-- Section: Actions (Auto) -->
+<div class="pump-actions control-section auto-only">
+<button class="danger-action" id="stopAutoBtn" type="button">■ Stop Current Cycle</button>
+</div>
+<div class="command-progress hidden" id="commandProgress">
+<div><span id="commandProgressText">Sending command…</span><strong id="commandCountdown"></strong></div>
+<div class="progress-track"><span id="progressBar"></span></div>
+</div>
+<div aria-live="polite" class="command-feedback idle" id="commandFeedback" role="status">
+<span aria-hidden="true" id="commandFeedbackIcon">●</span>
+<p id="commandFeedbackText">Ready for commands.</p>
+</div>
+</article>
+</section>
+<section class="panel overview-panel">
+<div class="panel-header">
+<div><p class="eyebrow">SYSTEM OVERVIEW</p><h2>System Overview</h2></div>
+<button class="link-button" id="exportEventsBtn" type="button">Export CSV</button>
+</div>
+<div class="overview-grid">
+<div class="overview-item"><span>Device ID</span><strong id="deviceIdValue">plant-01</strong></div>
+<div class="overview-item"><span>Current Mode</span><strong id="modeValue">Auto</strong></div>
+<div class="overview-item"><span>Pump Status</span><strong data-sync="pump-status" id="pumpStatusValue">Idle</strong></div>
+<div class="overview-item"><span>Last Watering</span><strong id="lastWateringValue">No Record</strong></div>
+<div class="overview-item"><span>Threshold</span><strong data-sync="threshold-value" id="thresholdOverviewValue">35%</strong></div>
+<div class="overview-item"><span>Last Command</span><strong data-sync="last-command" id="lastCommandOverviewValue">None</strong></div>
+</div>
+</section>
+</main>
+<footer><span>Plant Guardian Dashboard v4.0</span></footer>
+</div>
+<dialog class="settings-dialog" id="settingsDialog">
+<form id="settingsForm" method="dialog">
+<div class="dialog-header">
+<div><p class="eyebrow">CONNECTION INFORMATION</p><h2>HiveMQ Cloud</h2></div>
+<button aria-label="Close" class="icon-button" id="closeSettingsBtn" type="button">✕</button>
+</div>
+<p class="dialog-description">The connection is configured permanently in <code>config.js</code> and starts automatically when the dashboard opens.</p>
+<div class="config-grid">
+<label>WebSocket URL<input id="configUrl" readonly=""/></label>
+<label>MQTT username<input id="configUsername" readonly=""/></label>
+<label>MQTT password<input id="configPassword" readonly="" type="password"/></label>
+<label>Device ID<input id="configDeviceId" readonly=""/></label>
+</div>
+<div class="topic-list">
+<strong>Configured topics</strong>
+<code id="topicTelemetry"></code><code id="topicState"></code><code id="topicEvents"></code><code id="topicStatus"></code><code id="topicPump"></code><code id="topicMode"></code><code id="topicConfig"></code>
+</div>
+<p class="connection-message" id="connectionMessage" role="status"></p>
+<div class="dialog-actions">
+<button class="secondary-button" id="demoModeBtn" type="button">Run Demo Mode</button>
+<button class="danger-button" id="disconnectBtn" type="button">Disconnect</button>
+<button class="primary-button" id="reconnectBtn" type="button">Reconnect</button>
+</div>
+</form>
+</dialog>
+<div aria-live="assertive" class="toast-container" id="toastContainer"></div>
+<script src="https://unpkg.com/mqtt@5.14.1/dist/mqtt.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="ai-lab-entry.js"></script>
+<script src="pwa-register.js"></script></body>
+</html>
